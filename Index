@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDS | Bienes raíces en Puerto Rico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200..700&display=swap">
+<link rel="stylesheet" href="mds.css">
+<script src="mds-config.js"></script>
+</head>
+<body>
+<header class="photo hero">
+  <div class="top">
+    <a class="logo" href="index.html">MDS</a>
+    <nav>
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="calculadora.html">Calculadora</a>
+      <a href="location.html">Ubicación</a>
+    </nav>
+  </div>
+  <div class="hero-in">
+    <h1>Tu casa en Puerto Rico</h1>
+    <form class="search" id="buscar">
+      <select id="municipio" aria-label="Municipio"><option value="">Municipio</option><option>Adjuntas</option><option>Aguada</option><option>Aguadilla</option><option>Aguas Buenas</option><option>Aibonito</option><option>Añasco</option><option>Arecibo</option><option>Arroyo</option><option>Barceloneta</option><option>Barranquitas</option><option>Bayamón</option><option>Cabo Rojo</option><option>Caguas</option><option>Camuy</option><option>Canóvanas</option><option>Carolina</option><option>Cataño</option><option>Cayey</option><option>Ceiba</option><option>Ciales</option><option>Cidra</option><option>Coamo</option><option>Comerío</option><option>Corozal</option><option>Culebra</option><option>Dorado</option><option>Fajardo</option><option>Florida</option><option>Guánica</option><option>Guayama</option><option>Guayanilla</option><option>Guaynabo</option><option>Gurabo</option><option>Hatillo</option><option>Hormigueros</option><option>Humacao</option><option>Isabela</option><option>Jayuya</option><option>Juana Díaz</option><option>Juncos</option><option>Lajas</option><option>Lares</option><option>Las Marías</option><option>Las Piedras</option><option>Loíza</option><option>Luquillo</option><option>Manatí</option><option>Maricao</option><option>Maunabo</option><option>Mayagüez</option><option>Moca</option><option>Morovis</option><option>Naguabo</option><option>Naranjito</option><option>Orocovis</option><option>Patillas</option><option>Peñuelas</option><option>Ponce</option><option>Quebradillas</option><option>Rincón</option><option>Río Grande</option><option>Sabana Grande</option><option>Salinas</option><option>San Germán</option><option>San Juan</option><option>San Lorenzo</option><option>San Sebastián</option><option>Santa Isabel</option><option>Toa Alta</option><option>Toa Baja</option><option>Trujillo Alto</option><option>Utuado</option><option>Vega Alta</option><option>Vega Baja</option><option>Vieques</option><option>Villalba</option><option>Yabucoa</option><option>Yauco</option></select>
+      <input id="ingreso" inputmode="decimal" autocomplete="off" aria-label="Tu ingreso mensual" placeholder="Tu ingreso mensual">
+      <button class="btn light">Ver cuánto puedo comprar</button>
+    </form>
+  </div>
+</header>
+<main>
+<section class="wrap band">
+  <h2>Compara tres préstamos antes de buscar</h2>
+  <div class="loans">
+    <div><h3>FHA</h3><b>3.5%</b><p>de pronto</p></div>
+    <div><h3>Convencional</h3><b>20%</b><p>de pronto, sin seguro hipotecario</p></div>
+    <div><h3>Veteranos (VA)</h3><b>0%</b><p>de pronto, para veteranos elegibles</p></div>
+  </div>
+  <div class="split">
+    <p>La calculadora estima el precio de casa, el pago mensual y el dinero que necesitas para el pronto y los gastos de cierre.</p>
+    <a class="btn" href="calculadora.html">Abrir la calculadora</a>
+  </div>
+</section>
+<section id="propiedades" hidden><div class="wrap band">
+  <h2>Propiedades</h2>
+  <div class="cards"></div>
+</div></section>
+<section class="pale"><div class="wrap band">
+  <h2>¿Dónde quieres vivir?</h2>
+  <div class="towns">
+    <a href="calculadora.html" data-town="San Juan">San Juan</a>
+    <a href="calculadora.html" data-town="Guaynabo">Guaynabo</a>
+    <a href="calculadora.html" data-town="Dorado">Dorado</a>
+    <a href="calculadora.html" data-town="Carolina">Carolina</a>
+    <a href="calculadora.html" data-town="Bayamón">Bayamón</a>
+    <a href="calculadora.html" data-town="Caguas">Caguas</a>
+    <a href="calculadora.html" data-town="Ponce">Ponce</a>
+    <a href="calculadora.html" data-town="Mayagüez">Mayagüez</a>
+  </div>
+</div></section>
+<section class="sell" id="contacto" hidden>
+  <div><h2>Vende tu propiedad</h2><p>Cuéntame dónde está y qué buscas.</p><a class="btn light" data-wa="Hola, quiero vender mi propiedad." target="_blank" rel="noopener">Hablar de mi venta</a></div>
+  <div><h2>Busca un alquiler</h2><p>Dime el área, tu presupuesto y cuándo te quieres mudar.</p><a class="btn light" data-wa="Hola, busco una propiedad para alquilar." target="_blank" rel="noopener">Buscar alquiler</a></div>
+</section>
+</main>
+<script>
+(function () {
+  var M = window.MDS || {}, tel = (M.whatsapp || '').replace(/\D/g, '');
+  document.getElementById('contacto').hidden = !tel;
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    a.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(a.getAttribute('data-wa'));
+  });
+  document.getElementById('buscar').addEventListener('submit', function (e) {
+    e.preventDefault();
+    try {
+      sessionStorage.setItem('mds-ingreso', document.getElementById('ingreso').value);
+      sessionStorage.setItem('mds-municipio', document.getElementById('municipio').value);
+    } catch (x) {}
+    location.href = 'calculadora.html';
+  });
+  document.querySelectorAll('[data-town]').forEach(function (a) {
+    a.addEventListener('click', function () { try { sessionStorage.setItem('mds-municipio', a.getAttribute('data-town')); } catch (x) {} });
+  });
+  var list = M.propiedades || [], box = document.querySelector('.cards');
+  list.forEach(function (p) {
+    var c = document.createElement('article'); c.className = 'card';
+    var i = document.createElement('img'); i.src = p.foto; i.alt = 'Foto de la propiedad en ' + p.lugar; i.loading = 'lazy'; c.appendChild(i);
+    [['strong', p.precio], ['span', p.lugar], ['span', p.detalles]].forEach(function (r) {
+      var e = document.createElement(r[0]); e.textContent = r[1] || ''; c.appendChild(e);
+    });
+    box.appendChild(c);
+  });
+  document.getElementById('propiedades').hidden = !list.length;
+})();
+</script>
+<footer class="foot"><div class="wrap"><span class="logo">MDS</span><span>Bienes raíces en Puerto Rico</span></div></footer>
+</body>
+</html>
